@@ -1,0 +1,66 @@
+{
+  "tailpack_version": "0.1b",
+  "identity": {
+    "id": "brand-strategy-pack",
+    "name": "Brand Strategy TailPack",
+    "description": "A portable set of strategic agents for positioning, critique, and recommendation.",
+    "author": {
+      "name": "Example Author",
+      "url": "https://example.com"
+    },
+    "version": "0.1.0",
+    "tags": ["strategy", "brand", "team"]
+  },
+  "tails": [
+    {
+      "ref": "tails/strategist/tail.json"
+    },
+    {
+      "ref": "tails/copy-chief/tail.json"
+    },
+    {
+      "ref": "tails/judge/tail.json"
+    }
+  ],
+  "shared": {
+    "assets": [
+      "shared/assets/brand-framework.pdf"
+    ],
+    "skills": [
+      "shared/skills/category-analysis"
+    ],
+    "integrations": [
+      "shared/integrations/web-search.json"
+    ],
+    "defaults": {
+      "team_mode": "collaborative"
+    }
+  },
+  "compatibility": {
+    "includes": [
+      "open-export",
+      "skill-bundle",
+      "mcp-mapping"
+    ],
+    "notes": [
+      "Best used in multi-agent environments with markdown and voice support.",
+      "Handoff targets resolve only within this TailPack."
+    ]
+  },
+  "distribution": {
+    "public": true,
+    "star_enabled": true,
+    "comment_enabled": true,
+    "remix_enabled": true,
+    "license": "custom",
+    "attribution_required": true,
+    "provenance": {
+      "derived_from": null
+    }
+  },
+  "extensions": {
+    "x-teamagentix": {
+      "secure_import_supported": true
+    }
+  }
+}
