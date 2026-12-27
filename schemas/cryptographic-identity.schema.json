@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tail v0.2 optional cryptographic instance identity profile",
+  "description": "Apply to identity.cryptographic when present. This schema does not validate a complete Tail or runtime custody.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scheme",
+    "signature",
+    "key_scope",
+    "provisioning",
+    "authentication",
+    "private_key_export"
+  ],
+  "properties": {
+    "scheme": {
+      "const": "secp256k1"
+    },
+    "signature": {
+      "const": "bip340-schnorr"
+    },
+    "key_scope": {
+      "const": "instance"
+    },
+    "provisioning": {
+      "const": "runtime"
+    },
+    "authentication": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "nip-98",
+          "nip-42"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "private_key_export": {
+      "const": false
+    },
+    "owner_authorization": {
+      "const": "nip-oa"
+    }
+  }
+}

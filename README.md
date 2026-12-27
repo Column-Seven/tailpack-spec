@@ -24,7 +24,7 @@ A minimal Tail — a valid, complete agent definition:
 
 ```json
 {
-  "tail_version": "0.1b",
+  "tail_version": "0.2",
   "identity": {
     "id": "assistant",
     "name": "Assistant"
@@ -49,6 +49,8 @@ A minimal Tail — a valid, complete agent definition:
 
 That's it. Identity, behavior, capabilities, distribution. Everything else is optional.
 
+v0.2 also allows a Tail to declare an independently provisioned cryptographic identity for each deployed instance. The portable package carries only the requirements, never the private key. See [identity example](examples/tail-cryptographic.json) and [Buzz-oriented example](examples/tail-buzz.json). Nostr authentication and Buzz owner authorization are optional compatibility capabilities, not runtime dependencies. See [identity design and acceptance tests](docs/cryptographic-identity.md).
+
 For a full example with all schema sections populated, see [`examples/tail-full.json`](examples/tail-full.json). For a multi-agent TailPack manifest, see [`examples/tailpack-full.json`](examples/tailpack-full.json) (note: this shows the container manifest structure; the referenced Tail files are not included in this repo).
 
 ---
@@ -57,6 +59,7 @@ For a full example with all schema sections populated, see [`examples/tail-full.
 
 - **Portable** — not tied to any platform or runtime
 - **Composable** — supports multi-agent structures via TailPacks
+- **Credential-free portability** — share agent definitions, not deployed signing keys
 - **Explicit** — avoids hidden behavior; feeds and inputs are declared, not inferred
 - **Adapter-friendly** — designed to export lossily into other ecosystems (SKILL.md, MCP, AGENTS.md)
 - **Incremental** — a minimal valid Tail fits in a single screen; the full schema grows with your needs
@@ -83,7 +86,7 @@ The [full specification](SPEC.md) defines:
 - **Tail schema** — 17 top-level blocks covering identity, persona, capabilities, inputs, outputs, feeds, memory, interfaces, integrations, environment, teaming, economics, trust, lifecycle, distribution, and extensions
 - **TailPack container** — packaging format for one or more Tails with shared assets and compatibility metadata
 - **Adapter model** — a first-class system for lossy export/import with explicit warning annotations
-- **Validation rules** — including permissions interlock checks
+- **Validation rules** — including permissions interlock checks and the optional [cryptographic identity profile schema](schemas/cryptographic-identity.schema.json)
 - **Versioning** — explicit spec versioning with semantic intent
 
 ---
@@ -99,8 +102,17 @@ tailpack/
     tail-minimal.json
     tail-full.json
     tailpack-full.json
+    tail-cryptographic.json
+    tail-buzz.json
+  schemas/
+    cryptographic-identity.schema.json
+  tests/
+    test_identity_profile.py
   docs/
     concepts.md
+    cryptographic-identity.md
+    roadmap.md
+  CHANGELOG.md
   adapters/
     (placeholder — future adapter implementations)
 ```
@@ -109,11 +121,13 @@ tailpack/
 
 ## Status
 
-**v0.1b — emerging draft**
+**v0.2 — emerging draft (cryptographic instance identity)**
 
 This version is internally consistent, stable enough for experimentation, and open for feedback. It is not yet finalized, widely implemented, or locked.
 
-Reserved blocks (`economics`, `trust`, `lifecycle`) signal future direction without overcommitting to schemas the ecosystem hasn't stabilized yet.
+The identity profile is specified and its JSON structure is tested, but no signing backend, runtime adapter or live Buzz interoperability test is included. Run `python -m pip install jsonschema` followed by `python -m unittest discover -s tests -v` to validate the profile examples. The schema covers the identity profile only, not every field in a Tail or TailPack.
+
+Reserved blocks (`economics`, `trust`, `lifecycle`) signal future direction without overcommitting to schemas the ecosystem hasn't stabilized yet. See [CHANGELOG.md](CHANGELOG.md) and [the roadmap](docs/roadmap.md).
 
 ---
 

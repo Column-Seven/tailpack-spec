@@ -26,6 +26,14 @@ A TailPack does not replace the Tail as the atomic unit. Tails inside a TailPack
 
 ---
 
+## Definition identity vs. instance identity
+
+A Tail's ID names a portable definition inside a pack. A deployed instance can have a persistent, independently generated cryptographic identity. Copying a Tail does not clone its credentials; restarting the same instance does not by itself create a new identity. An instance is not the author of the underlying Tail, and the owner who authorizes an instance is not the author of its signed actions.
+
+v0.2 supports a declarative secp256k1/BIP-340 profile, optionally requiring NIP-98 HTTP authentication, NIP-42 relay authentication or Buzz's proposed NIP-OA owner attestation. The runtime provisions the signer outside the package and applies local policy. TailPack has no requirement to run a relay or adopt any event protocol. See [Cryptographic instance identity](cryptographic-identity.md).
+
+---
+
 ## Inputs vs. Feeds
 
 This is one of the most important distinctions in the spec.
@@ -56,7 +64,7 @@ Every adapter declares what it supports and what it cannot represent:
 {
   "adapter_id": "skillmd-export",
   "version": "0.1.0",
-  "source_version_supported": ["tail@0.1b"],
+  "source_version_supported": ["tail@0.2"],
   "target_format": "SKILL.md",
   "lossiness": "partial",
   "capabilities_supported": ["skills", "assets", "instructions"]
@@ -101,7 +109,7 @@ When Tails work together in a TailPack, two coordination patterns are defined:
 
 **Escalation targets** are Tail IDs for conflict resolution or decision authority. "We disagree on positioning; escalate to the judge for arbitration."
 
-Both resolve only within the same TailPack. Cross-pack coordination is out of scope for v0.1b.
+Both resolve only within the same TailPack. Cross-pack coordination is out of scope for v0.2.
 
 The spec also includes **escalation rules** as freeform text strings. These serve a different consumer: while `escalation_targets` tells the runtime *where* to route, `escalation_rules` tells the model *when and why* to escalate. Both layers are useful.
 
@@ -109,11 +117,11 @@ The spec also includes **escalation rules** as freeform text strings. These serv
 
 ## Reserved Blocks: economics, trust, lifecycle
 
-These three top-level blocks are present in the v0.1b schema but intentionally underdefined. They exist to reserve space for concepts that are becoming real in the ecosystem but have not yet converged on stable representations.
+These three top-level blocks are present in the v0.2 schema but intentionally underdefined. They exist to reserve space for concepts that are becoming real in the ecosystem but have not yet converged on stable representations.
 
 **`economics`** — Agent micropayments and transactions are production-real (Coinbase AgentKit, Stripe Agentic Commerce, Google AP2). The block reserves space for spending authority, payment capability, and pricing hints without committing to any specific payment rail or token standard.
 
-**`trust`** — Verifiable credentials for agents, Know Your Agent frameworks, and on-chain trust infrastructure are actively developing. The block reserves space for credential references, attestations, and verification hints without defining a canonical trust schema.
+**`trust`** — Verifiable credentials for agents, Know Your Agent frameworks, and on-chain trust infrastructure are actively developing. The block reserves space for credential references, attestations, and verification hints without defining a general canonical trust schema. The optional instance identity profile has a narrowly scoped owner-attestation compatibility mechanism; it does not replace authorization policy.
 
 **`lifecycle`** — Agent versioning, migration, and deprecation are documented pain points across every major framework. The block reserves space for state tracking, upgrade lineage, and identity continuity without defining a full state machine.
 
@@ -125,6 +133,6 @@ The architectural rule: spec the durable abstractions, not the transient mechani
 
 A Tail's `integrations.tools` section declares what tools the agent is allowed to use. These are capability claims — "I can use web search."
 
-A TailPack's `shared/integrations/` directory provides the actual implementation configs that a runtime should wire up — the API keys, transport configurations, and endpoint details.
+A TailPack's `shared/integrations/` directory provides the actual implementation configs that a runtime should wire up — credential references, transport configurations, and endpoint details. API keys and signing secrets must remain outside the portable package.
 
 This separation means a Tail can declare its needs portably, while the concrete wiring stays at the packaging level where it belongs. Different deployments of the same Tail can wire up different implementations of the same tool.

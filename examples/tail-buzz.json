@@ -1,0 +1,43 @@
+{
+  "tail_version": "0.2",
+  "identity": {
+    "id": "orchestradb-auditor",
+    "name": "OrchestraDB Auditor",
+    "cryptographic": {
+      "scheme": "secp256k1",
+      "signature": "bip340-schnorr",
+      "key_scope": "instance",
+      "provisioning": "runtime",
+      "authentication": [
+        "nip-98",
+        "nip-42"
+      ],
+      "private_key_export": false,
+      "owner_authorization": "nip-oa"
+    }
+  },
+  "persona": {
+    "system_prompt": "Independently audit candidate library records against the supplied source evidence and report discrepancies. Do not alter the candidate records or approve unsupported claims."
+  },
+  "capabilities": {
+    "skills": [],
+    "modalities": {
+      "text": true
+    },
+    "permissions": {
+      "tool_use": false
+    }
+  },
+  "distribution": {
+    "license": "custom",
+    "remixable": true,
+    "attribution_required": true,
+    "compatibility_targets": [
+      "open-tailpack",
+      "buzz"
+    ],
+    "provenance": {
+      "derived_from": null
+    }
+  }
+}
