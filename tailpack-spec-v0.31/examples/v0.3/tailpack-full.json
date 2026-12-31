@@ -1,0 +1,29 @@
+{
+  "tailpack_version": "0.3",
+  "identity": {
+    "id": "methodology-pack",
+    "name": "Methodology Pack",
+    "version": "1.0.0"
+  },
+  "tails": [
+    {
+      "ref": "tail-compiler.json"
+    },
+    {
+      "ref": "tail-minimal.json"
+    }
+  ],
+  "distribution": {
+    "public": false,
+    "license": "Apache-2.0",
+    "attribution_required": true
+  },
+  "compatibility": {
+    "includes": [
+      "paseo"
+    ],
+    "notes": [
+      "Illustrative local package; target binding must be resolved on host."
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "manifest_version": "tail-resource-manifest/1",
+  "files": [
+    {
+      "path": "model.txt",
+      "sha256": "8f1b8a8a0b001e0197613752420fad7f9951f0251b46b9e2ceb85fdafc2e1dc0",
+      "size_bytes": 68,
+      "sources": [
+        {
+          "type": "https",
+          "uri": "https://artifacts.example.invalid/demo/model.txt"
+        }
+      ]
+    },
+    {
+      "path": "tokenizer.json",
+      "sha256": "6633e1df6bb3b292ae7d08fe7aef590d965da1e15b98933ede88064dc83e5a3c",
+      "size_bytes": 45,
+      "sources": [
+        {
+          "type": "https",
+          "uri": "https://artifacts.example.invalid/demo/tokenizer.json"
+        }
+      ]
+    }
+  ]
+}

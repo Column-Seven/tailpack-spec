@@ -1,0 +1,79 @@
+{
+  "tail_version": "0.31",
+  "identity": {
+    "id": "demo-compiler",
+    "name": "Document Compiler",
+    "description": "Translate source requirements into structured checks.",
+    "version": "1.0.0"
+  },
+  "persona": {
+    "system_prompt": "Translate source requirements into explicit checks. Preserve uncertainty and source references."
+  },
+  "capabilities": {
+    "skills": [],
+    "modalities": {
+      "text": true
+    },
+    "permissions": {
+      "tool_use": false
+    }
+  },
+  "distribution": {
+    "license": "custom",
+    "remixable": true,
+    "attribution_required": true,
+    "compatibility_targets": [
+      "open-tailpack",
+      "paseo"
+    ],
+    "provenance": {
+      "derived_from": null
+    }
+  },
+  "environment": {
+    "preferred_models": [
+      {
+        "provider": "example-provider",
+        "model": "demo-model",
+        "resource_refs": [
+          {
+            "scope": "pack",
+            "id": "shared-model"
+          }
+        ]
+      }
+    ],
+    "execution_profiles": {
+      "compile": {
+        "reasoning_effort": "low",
+        "required": [
+          "reasoning_effort"
+        ]
+      },
+      "judgment": {
+        "reasoning_effort": "high",
+        "required": [
+          "reasoning_effort"
+        ]
+      }
+    },
+    "default_execution_profile": "compile"
+  },
+  "outputs": {
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "checks"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
