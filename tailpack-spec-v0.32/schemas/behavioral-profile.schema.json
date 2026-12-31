@@ -1,0 +1,687 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TailPack behavioral profile 1.0",
+  "$ref": "#/$defs/behavioral_profile",
+  "$defs": {
+    "behavior_prompt": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+          "maxLength": 128
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32000
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "behavior_protocol": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+          "maxLength": 128
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+          "maxLength": 128
+        },
+        "method": {
+          "enum": [
+            "interview",
+            "benchmark"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16000
+        },
+        "procedure": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32000
+        },
+        "prompts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/behavior_prompt"
+          },
+          "minItems": 1,
+          "maxItems": 128
+        },
+        "task_set_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "acceptance_set_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "provenance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16000
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "method",
+        "description",
+        "procedure",
+        "provenance"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "interview"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "prompts"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "task_set_sha256"
+                  ]
+                },
+                {
+                  "required": [
+                    "acceptance_set_sha256"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "task_set_sha256",
+              "acceptance_set_sha256"
+            ],
+            "not": {
+              "required": [
+                "prompts"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "behavior_subject": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "artifact_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "minLength": 64,
+              "maxLength": 64
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quantization": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "identity_status": {
+          "enum": [
+            "owner_reported",
+            "inferred",
+            "host_verified",
+            "unknown"
+          ]
+        },
+        "runtime": {
+          "type": "object",
+          "properties": {
+            "harness": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "harness_version": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reasoning_effort": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "execution_profile": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+                  "maxLength": 128
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "context_limit_tokens": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "temperature": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "hardware": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "notes": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16000
+            }
+          },
+          "required": [
+            "harness",
+            "harness_version",
+            "reasoning_effort"
+          ],
+          "additionalProperties": false
+        },
+        "context_isolation": {
+          "enum": [
+            "verified_independent",
+            "separate_project",
+            "reset_reported_unverified",
+            "not_isolated",
+            "unknown"
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16000
+        }
+      },
+      "required": [
+        "provider",
+        "model",
+        "revision",
+        "quantization",
+        "identity_status",
+        "runtime",
+        "context_isolation"
+      ],
+      "additionalProperties": false
+    },
+    "behavior_claim": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+          "maxLength": 128
+        },
+        "trait": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+          "maxLength": 128
+        },
+        "kind": {
+          "enum": [
+            "self_report",
+            "prediction",
+            "interview_observation"
+          ]
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16000
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16000
+        },
+        "confidence": {
+          "enum": [
+            "unknown",
+            "low",
+            "moderate",
+            "high"
+          ]
+        },
+        "round": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "trait",
+        "kind",
+        "statement",
+        "evidence",
+        "confidence"
+      ],
+      "additionalProperties": false
+    },
+    "behavior_observation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+          "maxLength": 128
+        },
+        "trait": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+          "maxLength": 128
+        },
+        "metric": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+          "maxLength": 128
+        },
+        "intervention": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16000
+        },
+        "control": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16000
+        },
+        "value": {
+          "type": "number"
+        },
+        "control_value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "task_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "runs_per_condition": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "budget": {
+          "type": "object",
+          "properties": {
+            "total_tokens": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "max_steps": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "max_time_ms": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "total_tokens"
+          ],
+          "additionalProperties": false
+        },
+        "total_cost_includes_coordinator": {
+          "type": "boolean"
+        },
+        "outcome": {
+          "enum": [
+            "supported",
+            "unsupported",
+            "inconclusive"
+          ]
+        },
+        "interpretation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16000
+        },
+        "evidence_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "confidence": {
+          "enum": [
+            "unknown",
+            "low",
+            "moderate",
+            "high"
+          ]
+        },
+        "uncertainty": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16000
+        }
+      },
+      "required": [
+        "id",
+        "trait",
+        "metric",
+        "intervention",
+        "control",
+        "value",
+        "control_value",
+        "unit",
+        "task_count",
+        "runs_per_condition",
+        "budget",
+        "total_cost_includes_coordinator",
+        "outcome",
+        "interpretation",
+        "evidence_sha256",
+        "confidence",
+        "uncertainty"
+      ],
+      "additionalProperties": false
+    },
+    "behavior_recommendation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+          "maxLength": 128
+        },
+        "trait": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+          "maxLength": 128
+        },
+        "status": {
+          "enum": [
+            "hypothesis",
+            "validated"
+          ]
+        },
+        "strategy": {
+          "enum": [
+            "feedback",
+            "verification",
+            "progress_ledger",
+            "retry",
+            "reassessment",
+            "escalation",
+            "completion",
+            "failure_reporting",
+            "other"
+          ]
+        },
+        "recommendation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16000
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "maxLength": 128
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "limitations": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16000
+        }
+      },
+      "required": [
+        "id",
+        "trait",
+        "status",
+        "strategy",
+        "recommendation",
+        "evidence_refs",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    "behavior_assessment": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+          "maxLength": 128
+        },
+        "assessed_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "protocol_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+          "maxLength": 128
+        },
+        "protocol_version": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+          "maxLength": 128
+        },
+        "subject": {
+          "$ref": "#/$defs/behavior_subject"
+        },
+        "supersedes": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+          "maxLength": 128
+        },
+        "provenance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16000
+        },
+        "declared_behavior": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/behavior_claim"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "observed_behavior": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/behavior_observation"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "management_recommendations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/behavior_recommendation"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "limitations": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16000
+        }
+      },
+      "required": [
+        "id",
+        "assessed_on",
+        "protocol_id",
+        "protocol_version",
+        "subject",
+        "provenance",
+        "declared_behavior",
+        "observed_behavior",
+        "management_recommendations",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    "behavioral_profile": {
+      "type": "object",
+      "properties": {
+        "profile_version": {
+          "const": "1.0"
+        },
+        "assessment_protocols": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/behavior_protocol"
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "assessments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/behavior_assessment"
+          },
+          "minItems": 1,
+          "maxItems": 256
+        }
+      },
+      "required": [
+        "profile_version",
+        "assessment_protocols",
+        "assessments"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

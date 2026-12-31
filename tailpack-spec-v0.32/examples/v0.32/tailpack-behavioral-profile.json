@@ -1,0 +1,31 @@
+{
+  "tailpack_version": "0.32",
+  "identity": {
+    "id": "behavior-research-demo",
+    "name": "Portable behavioral research example"
+  },
+  "tails": [
+    {
+      "ref": "tail-behavior-hydrogen.json"
+    },
+    {
+      "ref": "tail-behavior-deepseek.json"
+    },
+    {
+      "ref": "tail-behavior-opus.json"
+    },
+    {
+      "ref": "tail-behavior-astra.json"
+    },
+    {
+      "ref": "tail-behavior-kimi.json"
+    },
+    {
+      "ref": "tail-behavior-muse.json"
+    }
+  ],
+  "distribution": {
+    "public": false,
+    "license": "custom"
+  }
+}

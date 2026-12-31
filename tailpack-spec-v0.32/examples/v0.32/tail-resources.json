@@ -1,0 +1,134 @@
+{
+  "tail_version": "0.32",
+  "identity": {
+    "id": "demo-local-agent",
+    "name": "Demo local agent",
+    "description": "Translate source requirements into structured checks.",
+    "version": "1.0.0"
+  },
+  "persona": {
+    "system_prompt": "Translate source requirements into explicit checks. Preserve uncertainty and source references."
+  },
+  "capabilities": {
+    "skills": [],
+    "modalities": {
+      "text": true
+    },
+    "permissions": {
+      "tool_use": false
+    }
+  },
+  "distribution": {
+    "license": "custom",
+    "remixable": true,
+    "attribution_required": true,
+    "compatibility_targets": [
+      "open-tailpack",
+      "paseo"
+    ],
+    "provenance": {
+      "derived_from": null
+    }
+  },
+  "environment": {
+    "preferred_models": [
+      {
+        "provider": "example-provider",
+        "model": "demo-model",
+        "resource_refs": [
+          {
+            "scope": "tail",
+            "id": "shared-model"
+          },
+          {
+            "scope": "tail",
+            "id": "tokenizer"
+          }
+        ]
+      }
+    ],
+    "execution_profiles": {
+      "compile": {
+        "reasoning_effort": "low",
+        "required": [
+          "reasoning_effort"
+        ]
+      },
+      "judgment": {
+        "reasoning_effort": "high",
+        "required": [
+          "reasoning_effort"
+        ]
+      }
+    },
+    "default_execution_profile": "compile"
+  },
+  "outputs": {
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "checks"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "resources": [
+    {
+      "id": "shared-model",
+      "kind": "model_weights",
+      "artifact_type": "manifest",
+      "format": "demo-model-bundle",
+      "sha256": "565505572579a73964b4cd4f87971aff37b2722ad59883e689597a38b1364281",
+      "size_bytes": 660,
+      "license": "Apache-2.0",
+      "description": "Illustrative local fixture, not real model weights; remote locators are placeholders.",
+      "required": true,
+      "sources": [
+        {
+          "type": "https",
+          "uri": "https://artifacts.example.invalid/demo/model-manifest.json"
+        },
+        {
+          "type": "s3",
+          "uri": "s3://example-models/demo/model-manifest.json"
+        },
+        {
+          "type": "ipfs",
+          "uri": "ipfs://bafyexampleplaceholder/model-manifest.json"
+        },
+        {
+          "type": "video_shards",
+          "uri": "https://artifacts.example.invalid/demo/video-shards-recovery.json"
+        }
+      ]
+    },
+    {
+      "id": "tokenizer",
+      "kind": "tokenizer",
+      "artifact_type": "file",
+      "format": "demo-json",
+      "sha256": "6633e1df6bb3b292ae7d08fe7aef590d965da1e15b98933ede88064dc83e5a3c",
+      "size_bytes": 45,
+      "license": "Apache-2.0",
+      "description": "Illustrative tokenizer fixture only.",
+      "sources": [
+        {
+          "type": "https",
+          "uri": "https://artifacts.example.invalid/demo/tokenizer.json"
+        },
+        {
+          "type": "gcs",
+          "uri": "gs://example-models/demo/tokenizer.json"
+        }
+      ]
+    }
+  ]
+}

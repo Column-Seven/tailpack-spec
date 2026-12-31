@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TailPack v0.31 multi-file resource manifest",
+  "type": "object",
+  "properties": {
+    "manifest_version": {
+      "const": "tail-resource-manifest/1"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/manifest_file"
+      },
+      "minItems": 1,
+      "maxItems": 4096
+    }
+  },
+  "required": [
+    "manifest_version",
+    "files"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "manifest_file": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "^[^/\\\\:]+(?:/[^/\\\\:]+)*$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resource_source"
+          },
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "size_bytes",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "resource_source": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "https",
+            "ipfs",
+            "arweave",
+            "bsv",
+            "s3",
+            "gcs",
+            "video_shards"
+          ]
+        },
+        "uri": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*://[^/?#@\\s]+(?:/[^?#\\s]*)?$"
+        }
+      },
+      "required": [
+        "type",
+        "uri"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "https"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "uri": {
+                "pattern": "^https://"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "ipfs"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "uri": {
+                "pattern": "^ipfs://"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "arweave"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "uri": {
+                "pattern": "^ar://"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "bsv"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "uri": {
+                "pattern": "^bsv://"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "s3"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "uri": {
+                "pattern": "^s3://"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "gcs"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "uri": {
+                "pattern": "^gs://"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "video_shards"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "uri": {
+                "pattern": "^https://"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

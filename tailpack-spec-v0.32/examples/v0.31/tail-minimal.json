@@ -1,0 +1,30 @@
+{
+  "tail_version": "0.31",
+  "identity": {
+    "id": "assistant",
+    "name": "Assistant"
+  },
+  "persona": {
+    "system_prompt": "You are a helpful assistant."
+  },
+  "capabilities": {
+    "skills": [],
+    "modalities": {
+      "text": true
+    },
+    "permissions": {
+      "tool_use": false
+    }
+  },
+  "distribution": {
+    "license": "custom",
+    "remixable": true,
+    "attribution_required": true,
+    "compatibility_targets": [
+      "open-tailpack"
+    ],
+    "provenance": {
+      "derived_from": null
+    }
+  }
+}

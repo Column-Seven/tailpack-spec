@@ -1,0 +1,60 @@
+{
+  "tailpack_version": "0.31",
+  "identity": {
+    "id": "methodology-pack",
+    "name": "Portable resource demonstration pack",
+    "version": "1.0.0"
+  },
+  "tails": [
+    {
+      "ref": "tail-shared-model.json"
+    },
+    {
+      "ref": "tail-minimal.json"
+    }
+  ],
+  "distribution": {
+    "public": false,
+    "license": "Apache-2.0",
+    "attribution_required": true
+  },
+  "compatibility": {
+    "includes": [
+      "paseo"
+    ],
+    "notes": [
+      "Illustrative local package; target binding must be resolved on host."
+    ]
+  },
+  "resources": [
+    {
+      "id": "shared-model",
+      "kind": "model_weights",
+      "artifact_type": "manifest",
+      "format": "demo-model-bundle",
+      "sha256": "565505572579a73964b4cd4f87971aff37b2722ad59883e689597a38b1364281",
+      "size_bytes": 660,
+      "license": "Apache-2.0",
+      "description": "Illustrative local fixture, not real model weights; remote locators are placeholders.",
+      "required": true,
+      "sources": [
+        {
+          "type": "https",
+          "uri": "https://artifacts.example.invalid/demo/model-manifest.json"
+        },
+        {
+          "type": "s3",
+          "uri": "s3://example-models/demo/model-manifest.json"
+        },
+        {
+          "type": "ipfs",
+          "uri": "ipfs://bafyexampleplaceholder/model-manifest.json"
+        },
+        {
+          "type": "video_shards",
+          "uri": "https://artifacts.example.invalid/demo/video-shards-recovery.json"
+        }
+      ]
+    }
+  ]
+}
